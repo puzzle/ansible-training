@@ -54,7 +54,7 @@ Now we add a git repository with our rulebooks as a project to EDA-Server
 * As `SCM URL` enter the path to your git repository on your Controller node
 (`https://<yourname>-controller.workshop.puzzle.ch:4000/ansible/techlab`). Remember to use port 4000.
 * Leave the `Credential` field empty.
-* Clink on `Create project` at the bottom of the page.
+* Click on `Create project` at the bottom of the page.
 
 {{% /details %}}
 
@@ -126,7 +126,7 @@ podman push techlab-de:latest <registry_url>/techlab-de:latest
 {{% details title="Solution Task 4" %}}
 
 * On the left side of the EDA-Server Web-GUI navigate to `Resources` then `Decision Environments`.
-* On the right side, click on `Create decision environemnt`.
+* On the right side, click on `Create decision environment`.
 * Enter a name and description.
 * In the `Image` field enter the path with tag to your Decision Environment (`<registry_url>/techlab-de:latest`)
 * Leave the `Credentials` field empty
@@ -170,7 +170,7 @@ cat webserver_rulebook.yml
           organization: Techlab
 ```
 
-* On the left side of the EDA-Server GUI, navigate to `Views`, then `Rulebook Activiations`
+* On the left side of the EDA-Server GUI, navigate to `Views`, then `Rulebook Activations`
 * On the right side click `Create rulebook activation`
 * Enter the name `Webserver Provisioning`,  add a description and chose the project `Techlab Repo`.
 * Chose `webserver_rulebook.yml` in the `Rulebook` field.
@@ -188,12 +188,12 @@ After a successful creation of the `Rulebook Activation` you can follow its logs
 * Navigate to `Views`, then `Rulebook Activations` on the left side
 and then click on your `Webserver Provisioning` Rulebook Activation.
 * Click on the `History` tab.
-* Now click on the running instance ot the activation.
+* Now click on the running instance of the activation.
 * In the `Output` field have a look at the logs
 
 {{% details title="Solution Task 6" %}}
 
-Output filed of the activation:
+Output field of the activation:
 
 ```bash
 2023-11-08 14:31:09,925 - ansible_rulebook.app - INFO - Starting worker mode
