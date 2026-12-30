@@ -34,10 +34,11 @@ jobs:
           KUBE_URL: '${{ secrets.OPENSHIFT_API_URL }}'
         run: |
           helm uninstall $TRAINING_HELM_RELEASE --kube-apiserver=$KUBE_URL --kube-token=$KUBE_TOKEN --namespace=$TRAINING_NAMESPACE
-      - name: Delete Tags on Quay
+      - name: Delete Tags on Harbor
         id: delete_tags
         env:
           PR_NUMBER: '${{ github.event.pull_request.number }}'
-          QUAYIO_API_TOKEN: '${{ secrets.QUAYIO_API_TOKEN }}'
+          HARBOR_USERNAME: '${{ secrets.HARBOR_USERNAME }}'
+          HARBOR_TOKEN: '${{ secrets.HARBOR_TOKEN }}'
         run: |
-          curl -X DELETE -H "Authorization: Bearer ${QUAYIO_API_TOKEN}" https://quay.io/api/v1/repository/puzzle/ansible-training/tag/pr-${PR_NUMBER}
+          curl --fail-with-body -X DELETE -u "${HARBOR_USERNAME}:${HARBOR_TOKEN}" "https://harbor.puzzle.ch/api/v2.0/projects/pitc-trainings-public/repositories/ansible-training/artifacts/pr-${PR_NUMBER}/tags/pr-${PR_NUMBER}"

@@ -5,7 +5,7 @@ acendTraining:
       name: puzzle
       replicaCount: 2
       image:
-        repository: quay.io/puzzle/ansible-training
+        repository: harbor.puzzle.ch/pitc-trainings-public/ansible-training
         pullPolicy: Always
         tag: ""
         tagsuffix: ""

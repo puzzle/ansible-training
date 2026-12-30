@@ -31,7 +31,7 @@ spec:
     spec:
       affinity: {}
       containers:
-      - image: quay.io/puzzle/ansible-training-slides:latest
+      - image: harbor.puzzle.ch/pitc-trainings-public/ansible-training-slides:latest
         imagePullPolicy: Always
         name: slides
         ports:
